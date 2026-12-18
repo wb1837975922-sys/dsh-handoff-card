@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Handoff card",
+    "description": "Versioned task handoff cards for continued agent work. Keeps hard constraints verbatim, separates verified, inferred and unverified claims, records decisions and reasons, and stores source locators for on-demand retrieval. Adds two workspace-local tools; no network, telemetry or automatic prompt injection."
+  }
+}

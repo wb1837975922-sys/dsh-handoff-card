@@ -1,0 +1,7 @@
+# Bundle patch layer for dsh-handoff-card.
+# One host-only row: loads the package main entry as a plain Cordis plugin.
+# No client half, no existing row is replaced.
+- insert:
+    - id: handoff-card
+      name: dsh-handoff-card
+      config: {}

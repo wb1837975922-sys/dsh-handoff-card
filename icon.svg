@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Handoff card</title>
+  <desc id="desc">A checked card with an arrow passing it to the next session.</desc>
+  <defs>
+    <linearGradient id="bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#173b45"/>
+      <stop offset="1" stop-color="#0b1c26"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="39" y1="24" x2="86" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#e9dfc8"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="29" fill="url(#bg)"/>
+  <path d="M28 83c22 12 50 13 76-1" fill="none" stroke="#48c9b0" stroke-width="5" stroke-linecap="round" opacity=".32"/>
+  <g transform="rotate(-8 64 62)">
+    <rect x="34" y="22" width="59" height="81" rx="11" fill="#2c6f77"/>
+    <rect x="40" y="18" width="59" height="81" rx="11" fill="#8fc7bd" opacity=".55"/>
+  </g>
+  <g transform="rotate(4 68 66)">
+    <rect x="38" y="25" width="60" height="79" rx="11" fill="url(#paper)" stroke="#fff" stroke-width="1.5"/>
+    <rect x="48" y="38" width="23" height="5" rx="2.5" fill="#23695f"/>
+    <circle cx="52" cy="55" r="4" fill="#1d8a77"/>
+    <path d="m50 55 1.5 1.7 3-3.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M61 55h25M48 67h37M48 76h28M48 85h32" stroke="#33545a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <circle cx="94" cy="89" r="19" fill="#ffb454" stroke="#102832" stroke-width="4"/>
+  <path d="M85 89h17m-7-7 7 7-7 7" fill="none" stroke="#122a31" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

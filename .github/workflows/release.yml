@@ -1,0 +1,48 @@
+name: Release package
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Test
+        run: npm test
+      - name: Check whether v0.1.0 is already published
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v0.1.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build tarball and checksum
+        if: steps.check.outputs.exists != 'true'
+        run: |
+          mkdir -p dist
+          npm pack --pack-destination dist
+          (cd dist && sha256sum dsh-handoff-card-0.1.0.tgz > dsh-handoff-card-0.1.0.tgz.sha256)
+      - name: Publish GitHub release
+        if: steps.check.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.1.0 \
+            "dist/dsh-handoff-card-0.1.0.tgz" \
+            "dist/dsh-handoff-card-0.1.0.tgz.sha256" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "dsh-handoff-card v0.1.0" \
+            --notes-file CHANGELOG.md
